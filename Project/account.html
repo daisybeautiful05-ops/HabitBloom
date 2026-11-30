@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +8,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <symbol id="moon" viewBox="0 0 24 24">
+                <path d="M20 14a8 8 0 1 1-10-10 6 6 0 0 0 10 10z"/>
+            </symbol>
+        </defs>
+    </svg>
+    <button id="theme" class="theme-toggle" type="button" aria-label="Switch light or dark theme">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#moon"/></svg>
+    </button>
     <section>
          <div class="logo-container">
         
@@ -16,9 +26,8 @@
                
            
         </div>
-<!-- Create Account Section -->
+        <!-- Create Account Section -->
     <div id="account-section">
-    
     <form id="account-form">
         <h2 id="account-title">Create an Account 🌱</h2>
     <p id="account-description">Start building habits that bloom.</p>
@@ -62,55 +71,19 @@
         <button id="account-submit" type="submit">Create Account</button>
         <br>
     
-        <p>
+        <p id="log">
             Already have an account? 
             <a href="#">Log in</a>
         </p>
    
     <br>
      <a href="main.html" class="button">Explore Features</a>
-     <p><small>No account needed to look around!</small></p>
+     <p id="look"><small>No account needed to look around!</small></p>
     </div>
     </form>
     <br>
 
     <br>
-    <br>
-    <!-- Login Section -->
-     <!-- <center>
-    <section class="login" id="login-section">
-    <h2>Welcome back 🌱</h2>
-    <p>
-        Log in to continue growing your progress.
-    </p>
-    <form class="login-form">
-        <label for="email">
-            Email Address
-        </label>
-        <input
-            type="email"
-            id="email"
-            placeholder="Enter your email"
-            required
-        >
-        <br>
-        <label for="password">
-            Password
-        </label>
-        <input
-            type="password"
-            id="password"
-            placeholder="Enter your password"
-            required
-        >
-        <br>
-        <input type="submit" value="Log In">
-    </form>
-    <p>
-        Don't have an account?
-       <a href="#creation-section">Create an Account</a>
-    </p>
-</section> -->
     </section>
 
      

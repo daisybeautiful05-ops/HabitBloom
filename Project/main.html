@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,15 +7,40 @@
     <link rel="stylesheet" href="main.css">
 </head>
 <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <symbol id="moon" viewBox="0 0 24 24">
+                <path d="M20 14a8 8 0 1 1-10-10 6 6 0 0 0 10 10z"/>
+            </symbol>
+        </defs>
+    </svg>
     <section>
         <header>
             <p>Good Morning!</p>
             <h1>Today</h1>
+
+             <div style="display:flex;align-items:center;gap:8px"><button id="theme" class="theme-toggle" aria-label="Switch light or dark theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#moon"/></svg></button><span class="chip" id="chip">12-day streak</span>
+            </div>
         </header>
+        <br>
         <div id="back-home">
             <p>You're exploring. Create your account to track your own habits!</p>
             <a href="account.html" class="button">Create Account</a>
         </div>
+         <div class="hero">
+          <div style="display:flex;   justify-content:space-between;align-items:baseline"><b id="cnt" style="font-size:18px"></b><span id="msg" style="font-size:13px"></span>
+          </div>
+            <div class="bar">
+              <div id="bar">
+              </div>
+            </div>
+        </div>
+        <h2>Your habits
+          </h2>
+          <div id="list">
+          </div>
+
     </section>
+    <script src="script.js"></script>
 </body>
 </html>

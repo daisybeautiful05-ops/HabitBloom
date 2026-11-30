@@ -3,11 +3,77 @@
     padding: 0;
     box-sizing: border-box;
 }
+:root{
+    --page-bg: #0c2c1f;
+    --page-ink: #FFF1D6;
+    --muted-ink: #B9CDBF;
+    --input-bg: #115c3e;
+    --input-border: transparent;
+    --theme-toggle-bg: #0E2E22;
+    --theme-toggle-icon: #FFF1D6;
+    --accent-bg: rgb(216, 71, 95);
+    --accent-hover-bg: rgb(179, 36, 60);
+    --link-bg: #0c2c1f;
+    --link-border: rgba(198, 207, 202, 0.89);
+    --link-hover-bg: #0c5538;
+}
+:root[data-theme="light"]{
+    --page-bg: #FFF8EA;
+    --page-ink: #14412F;
+    --muted-ink: #4A6B59;
+    --input-bg: #FFFFFF;
+    --input-border: rgba(20, 65, 47, 0.2);
+    --theme-toggle-bg: #FFF8EA;
+    --theme-toggle-icon: #14412F;
+    --accent-bg: rgb(216, 71, 95);
+    --accent-hover-bg: rgb(179, 36, 60);
+    --link-bg: #E6F2EA;
+    --link-border: rgba(20, 65, 47, 0.35);
+    --link-hover-bg: #D0E6D7;
+}
 body{
     width: 100%;
+    max-width: 100%;
     height: 100vh;
-    background-color: #0c2c1f;
-    color: #FFF1D6;
+    background-color: var(--page-bg);
+    color: var(--page-ink);
+    transition: background-color 0.2s, color 0.2s;
+}
+.theme-toggle{
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background: var(--theme-toggle-bg);
+    color: var(--theme-toggle-icon);
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+.theme-toggle:hover{
+    transform: translateY(-1px);
+    background: var(--theme-toggle-bg);
+    color: var(--theme-toggle-icon);
+}
+.theme-toggle .i{
+    width: 24px;
+    height: 24px;
+    fill: var(--theme-toggle-icon);
+    stroke: var(--theme-toggle-icon);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.theme-toggle:focus-visible{
+    outline: 2px solid var(--theme-toggle-icon);
+    outline-offset: 2px;
 }
 section{
     display: grid;
@@ -47,10 +113,10 @@ h1{
 }
 
 #account-section a{
-    color: #FFF1D6;
+    color: var(--page-ink);
     text-decoration: underline;
     font-weight: bold;
-
+    margin: 10px;
 }
 form{
     width: 100%;
@@ -70,32 +136,37 @@ input[type="text"], input[type="email"], input[type="password"], #signup-fields 
     margin-bottom: 10px;
     border: none;
     border-radius: 8px;
-    background-color: #115c3e;
-    color: #FFF1D6; /* Text color */
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--page-ink);
     font-weight: bold; /* Bold text */
 }
-
+input::placeholder{
+    color: var(--muted-ink);
+}
 button{
     width: 60%;
     padding: 10px;
-    background-color: rgb(216, 71, 95);
+    background-color: var(--accent-bg);
     color: white;
     border: none;
     border-radius: 50px;
     cursor: pointer;
 }
 button:hover{
-    background-color: rgb(179, 36, 60);
+    background-color: var(--accent-hover-bg);
     opacity: 0.8;
     color: #FFF1D6;
 }
-
+#log{
+    margin-left: 10px;
+}
 .button{
     width: 60%;
     display: inline-block;
     padding: 10px 16px;
-    background-color:#0c2c1f;
-    border: 1px solid rgba(198, 207, 202, 0.89);
+    background-color: var(--link-bg);
+    border: 1px solid var(--link-border);
     border-radius: 100px;
     cursor: pointer;
     text-decoration: none;
@@ -103,9 +174,12 @@ button:hover{
     text-align: center;
 }
 .button:hover{
-    background-color: #0c5538;
+    background-color: var(--link-hover-bg);
     opacity: 0.8;
     color: #FFF1D6;
+}
+#look{
+    margin-left: 10px;
 }
 @media (max-width: 820px) {
     section {

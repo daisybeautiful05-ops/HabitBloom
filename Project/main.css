@@ -1,10 +1,71 @@
 body{
-    background-color: #0c2c1f;
-    color: #FFF1D6;
+    background-color: var(--page-bg);
+    color: var(--page-ink);
     padding: 0;
     align-items: center;
     text-align: center;
 }
+:root {
+    --page-bg: #0c2c1f;
+    --page-ink: #FFF1D6;
+    --surface-bg: #145239;
+    --theme-toggle-bg: #0E2E22;
+    --theme-toggle-icon: #FFF1D6;
+    --accent-bg: rgb(216, 71, 95);
+    --accent-hover-bg: rgb(179, 36, 60);
+    --accent-ink: #FFF1D6;
+    --positive-ink: #7BD389;
+}
+
+:root[data-theme="light"] {
+    --page-bg: #FFF8EA;
+    --page-ink: #14412F;
+    --surface-bg: #E6F2EA;
+    --theme-toggle-bg: #FFF8EA;
+    --theme-toggle-icon: #14412F;
+    --accent-bg: rgb(216, 71, 95);
+    --accent-hover-bg: rgb(179, 36, 60);
+    --accent-ink: #FFF1D6;
+    --positive-ink: #267A45;
+}
+
+body {
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.theme-toggle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--theme-toggle-bg);
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-1px);
+}
+
+.theme-toggle .i {
+    width: 24px;
+    height: 24px;
+    fill: var(--theme-toggle-icon);
+    stroke: var(--theme-toggle-icon);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--theme-toggle-icon);
+    outline-offset: 2px;
+}
+
 header{
     display: flex;
     flex-direction: column;
@@ -15,23 +76,36 @@ header{
 header p,
 header h1{
     margin: 0;
+    padding-left: 70px;
 }
 #back-home{
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    
-    background-color: #145239;
+    width: 1000px;
+    background-color: var(--surface-bg);
     border-radius: 10px;
+    margin: auto;
+    padding-left: 100px;
+    padding-right: 100px;
+    transition: background-color 0.2s;
 }
 #back-home p{
     margin-right: 20px;
+    font-weight: bold;
 }
 #back-home a{
-    color: #FFF1D6;
+    color: var(--accent-ink);
     text-decoration: none;
     padding: 10px 20px;
-    background-color:  rgb(216, 71, 95);
+    background-color: var(--accent-bg);
     border-radius: 10px;
+    transition: background-color 0.2s;
+}
+#back-home a:hover{
+    background-color: var(--accent-hover-bg);
+}
+#msg {
+    color: var(--positive-ink);
 }
